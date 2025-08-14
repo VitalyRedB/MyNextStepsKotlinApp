@@ -244,63 +244,69 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
      * Загружает данные из памяти, создает историю за последние 10 дней,
      * обрабатывает смену дня и очищает старые данные.
      */
+    /**
+     * Загружает данные из памяти, создает историю за последние 10 дней,
+     * обрабатывает смену дня и очищает старые данные.
+     */
     private fun loadMemorySafe() {
-        // 1. Считываем все старые данные из SharedPreferences
-        val allPrefs = sharedPreferences.all
-        // Используем mutableMapOf, чтобы иметь возможность добавлять данные
-        val oldHistory = allPrefs.filterKeys { it.startsWith(HISTORY_KEY_PREFIX) }.toMutableMap()
-        val oldTotalDailySteps = allPrefs[TOTAL_DAILY_STEPS_KEY] as? Int ?: 0
-        val oldLastSaveDateString = allPrefs[LAST_SAVE_DATE_KEY] as? String ?: ""
-
         val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
         val todayDateString = dateFormat.format(Date())
 
-        // 2. ИСПРАВЛЕННАЯ ЛОГИКА: Сначала проверяем смену дня и сохраняем шаги вчерашнего дня в oldHistory
+        // Загружаем все сохраненные данные
+        val allPrefs = sharedPreferences.all
+        var oldTotalDailySteps = allPrefs[TOTAL_DAILY_STEPS_KEY] as? Int ?: 0
+        val oldLastSaveDateString = allPrefs[LAST_SAVE_DATE_KEY] as? String ?: ""
+        var oldDayResetInitialSteps = allPrefs[DAY_RESET_INITIAL_STEPS_KEY] as? Float ?: 0f
+
+        // Используем mutableMapOf, чтобы иметь возможность добавлять данные
+        val historyData = allPrefs.filterKeys { it.startsWith(HISTORY_KEY_PREFIX) }.toMutableMap() as MutableMap<String, Any>
+
+        // 1. Проверяем смену дня
         if (oldLastSaveDateString != todayDateString && oldLastSaveDateString.isNotEmpty()) {
+            // Если день сменился, сохраняем вчерашние шаги в историю
             val historyKey = "$HISTORY_KEY_PREFIX$oldLastSaveDateString"
-            oldHistory[historyKey] = oldTotalDailySteps
+            historyData[historyKey] = oldTotalDailySteps
+            // Обнуляем счетчики для нового дня
+            totalDailySteps = 0
+            dayResetInitialSteps = 0f
+        } else {
+            // Если день не сменился, продолжаем считать с вчерашних значений
+            totalDailySteps = oldTotalDailySteps
+            dayResetInitialSteps = oldDayResetInitialSteps
         }
 
-        // 3. Теперь безопасно очищаем SharedPreferences, так как все нужные данные сохранены
-        with(sharedPreferences.edit()) {
-            clear()
-            apply()
-        }
-
-        // 4. Формируем новую историю за последние 10 дней, используя обновленную карту oldHistory
+        // 2. Очищаем историю старых дней и сохраняем только последние 10
         val calendar = Calendar.getInstance()
         val editor = sharedPreferences.edit()
+
+        // Сначала удаляем все старые ключи истории
+        for (key in allPrefs.keys) {
+            if (key.startsWith(HISTORY_KEY_PREFIX)) {
+                editor.remove(key)
+            }
+        }
+
+        // Затем сохраняем только 10 последних дней
         for (i in 9 downTo 0) {
             calendar.time = Date()
             calendar.add(Calendar.DAY_OF_MONTH, -i)
             val dayDateString = dateFormat.format(calendar.time)
             val historyKey = "$HISTORY_KEY_PREFIX$dayDateString"
-            val steps = oldHistory[historyKey] as? Int ?: 0
+            val steps = historyData[historyKey] as? Int ?: 0
             editor.putInt(historyKey, steps)
         }
 
-        // 5. Загружаем и сохраняем остальные данные
-        lastResult = allPrefs[LAST_RESULT_KEY] as? String ?: "нет данных"
-        previousResult = allPrefs[PREVIOUS_RESULT_KEY] as? String ?: "нет данных"
-        val oldDayResetInitialSteps = allPrefs[DAY_RESET_INITIAL_STEPS_KEY] as? Float ?: 0f
+        // 3. Записываем все остальные данные в один пакет
+        editor.putInt(TOTAL_DAILY_STEPS_KEY, totalDailySteps)
+        editor.putFloat(DAY_RESET_INITIAL_STEPS_KEY, dayResetInitialSteps)
+        editor.putString(LAST_SAVE_DATE_KEY, todayDateString)
+        editor.putString(LAST_RESULT_KEY, allPrefs[LAST_RESULT_KEY] as? String ?: "нет данных")
+        editor.putString(PREVIOUS_RESULT_KEY, allPrefs[PREVIOUS_RESULT_KEY] as? String ?: "нет данных")
 
-        if (oldLastSaveDateString == todayDateString) {
-            totalDailySteps = oldTotalDailySteps
-            dayResetInitialSteps = oldDayResetInitialSteps
-        } else {
-            totalDailySteps = 0
-            dayResetInitialSteps = 0f
-        }
+        // 4. Применяем все изменения одной командой
+        editor.apply()
 
-        with(editor) {
-            putInt(TOTAL_DAILY_STEPS_KEY, totalDailySteps)
-            putFloat(DAY_RESET_INITIAL_STEPS_KEY, dayResetInitialSteps)
-            putString(LAST_SAVE_DATE_KEY, todayDateString)
-            putString(LAST_RESULT_KEY, lastResult)
-            putString(PREVIOUS_RESULT_KEY, previousResult)
-            apply()
-        }
-
+        // 5. Обновляем UI
         dailyStepsTextView.text = "Шагов за день: $totalDailySteps"
     }
 }
