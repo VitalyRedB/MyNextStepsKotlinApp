@@ -25,7 +25,7 @@ This is a step counter application for Android, developed using Kotlin. It allow
 
 1.  Clone the repository:
     ```bash
-    git clone [https://github.com/VitalyRedB/MyNextStepsKotlinApp.git](https://github.com/VitalyRedB/MyNextStepsKotlinApp.git)
+    git clone https://github.com/VitalyRedB/MyNextStepsKotlinApp.git
     ```
 2.  Open the project in Android Studio.
 3.  Connect a physical Android device or launch an emulator.
