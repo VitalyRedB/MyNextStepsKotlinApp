@@ -244,10 +244,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
      * Загружает данные из памяти, создает историю за последние 10 дней,
      * обрабатывает смену дня и очищает старые данные.
      */
-    /**
-     * Загружает данные из памяти, создает историю за последние 10 дней,
-     * обрабатывает смену дня и очищает старые данные.
-     */
     private fun loadMemorySafe() {
         val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
         val todayDateString = dateFormat.format(Date())
