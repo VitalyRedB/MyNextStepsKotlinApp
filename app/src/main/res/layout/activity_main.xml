@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#222222"  tools:context="com.githubvitalyredb.mynextstepskotlinapp.MainActivity">
+    android:background="#222222"  tools:context="com.githubvitalyredb.mynextstepskotlinapp.MainActivity_old_08_2025">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
             android:id="@+id/dailyStepsTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Шагов за день: 0"
+            android:text="Кроків за день: 0"
             android:textColor="#FFFF00"  android:textSize="30dp"/>
 
     </LinearLayout>
@@ -54,7 +54,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Текущий замер"
+            android:text="Current measurement"
             android:textColor="#FFFFFF"  android:textSize="20dp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp"/>
@@ -63,7 +63,7 @@
             android:id="@+id/stepsTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Шагов: 0"
+            android:text="Кроків: 0"
             android:textColor="#FFFFFF"  android:textSize="24dp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp"/>
@@ -80,7 +80,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Последний замер:"
+            android:text="Last result:"
             android:textColor="#FFFFFF"  android:textSize="16dp"
             android:textStyle="italic"/>
 
@@ -88,14 +88,14 @@
             android:id="@+id/lastResultTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="нет данных"
+            android:text="No data"
             android:textColor="#FFFFFF"  android:textSize="16dp"
             android:layout_marginBottom="8dp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Предпоследний замер:"
+            android:text="Penultimate result:"
             android:textColor="#FFFFFF"  android:textSize="16dp"
             android:textStyle="italic"/>
 
@@ -103,7 +103,7 @@
             android:id="@+id/previousResultTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="нет данных"
+            android:text="No data"
             android:textColor="#FFFFFF"  android:textSize="16dp"/>
 
     </LinearLayout>
@@ -152,10 +152,10 @@
                 android:text="Vitaly Kukoba +38 (067) 413-09-22"
                 android:textColor="#000000"  android:textSize="14sp"/>
 
-            <TextView
+            <com.githubvitalyredb.mynextstepskotlinapp.MarqueeTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="website and application development"
+                android:text="Website and application development.        "
                 android:textColor="#000000"  android:textSize="14sp"/>
         </LinearLayout>
 

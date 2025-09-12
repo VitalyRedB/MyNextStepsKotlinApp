@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Color
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
@@ -19,15 +20,21 @@ import java.util.Locale
 
 class HistoryActivity : AppCompatActivity() {
 
+    private lateinit var historySoundPlayer: MediaPlayer
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
+
+        historySoundPlayer = MediaPlayer.create(this, R.raw.click_sound)
+
 
         val marqueeTextView = findViewById<MarqueeTextView>(R.id.marqueeTextView)
         marqueeTextView.setScrollSpeed(3f) // Чем больше значение — тем быстрее прокрутка
 
         val exitButton = findViewById<Button>(R.id.exitButton)
         exitButton.setOnClickListener {
+            historySoundPlayer.start()
             finish()
         }
 
